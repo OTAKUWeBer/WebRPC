@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Discord Rich Presence for Browser",
+  "name": "WebRPC - Discord Rich Presence for Browser",
   "version": "1.0.0",
-  "description": "Show your real-time browsing, YouTube playback, GitHub coding, and Twitch streams on Discord Rich Presence.",
+  "description": "Show your real-time browsing, YouTube playback, Yumezone anime, GitHub, and Twitch on Discord Rich Presence.",
   "permissions": [
     "tabs",
     "storage",
