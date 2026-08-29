@@ -1,0 +1,9 @@
+{
+  "name": "com.antigravity.browser_discord_rpc",
+  "description": "Discord Rich Presence Bridge Host for Web Browsers",
+  "path": "HOST_PATH_PLACEHOLDER",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://EXTENSION_ID_PLACEHOLDER/"
+  ]
+}

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discord Rich Presence - Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="settings-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="../assets/icon-48.png" alt="Logo" class="sidebar-logo">
+        <div class="sidebar-title-group">
+          <span class="sidebar-title">Discord RPC</span>
+          <span class="sidebar-subtitle">Preferences</span>
+        </div>
+      </div>
+      <nav class="nav-menu">
+        <a href="#general" class="nav-item active" data-tab="general">
+          <span class="nav-icon">⚙️</span>
+          <span>General</span>
+        </a>
+        <a href="#privacy" class="nav-item" data-tab="privacy">
+          <span class="nav-icon">🔒</span>
+          <span>Privacy & Security</span>
+        </a>
+        <a href="#display" class="nav-item" data-tab="display">
+          <span class="nav-icon">🎨</span>
+          <span>Display & Presence</span>
+        </a>
+        <a href="#domains" class="nav-item" data-tab="domains">
+          <span class="nav-icon">🚫</span>
+          <span>Blacklist & Filters</span>
+        </a>
+        <a href="#connection" class="nav-item" data-tab="connection">
+          <span class="nav-icon">🔌</span>
+          <span>Companion Bridge</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="version-label">WebExtension v1.0.0</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="content-panel">
+      <!-- General Section -->
+      <section id="tab-general" class="tab-pane active">
+        <div class="pane-header">
+          <h2>General Settings</h2>
+          <p>Core configuration for Discord Rich Presence broadcasting.</p>
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-item">
+            <div class="setting-text">
+              <label class="setting-label" for="optEnabled">Enable Discord RPC</label>
+              <span class="setting-desc">Master switch to turn Rich Presence status on or off.</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="optEnabled" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-text">
+              <label class="setting-label" for="optCustomClientId">Custom Application Client ID</label>
+              <span class="setting-desc">Use your own custom Discord Developer Application ID for personalized app name and icons.</span>
+            </div>
+            <input type="text" id="optCustomClientId" class="text-input" placeholder="Leave empty to use default (Web Browser)">
+          </div>
+        </div>
+      </section>
+
+      <!-- Privacy Section -->
+      <section id="tab-privacy" class="tab-pane">
+        <div class="pane-header">
+          <h2>Privacy & Security</h2>
+          <p>Control what information gets shared with Discord.</p>
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-item">
+            <div class="setting-text">
+              <label class="setting-label" for="optPrivacyMode">Privacy Mode</label>
+              <span class="setting-desc">Hides sensitive page and video titles, only displaying the domain name (e.g. "Browsing wikipedia.org").</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="optPrivacyMode">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-text">
+              <label class="setting-label" for="optIncognito">Disable in Private / Incognito Tabs</label>
+              <span class="setting-desc">Automatically pauses Rich Presence when active tab is inside an incognito or private browsing window.</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="optIncognito" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Display Section -->
+      <section id="tab-display" class="tab-pane">
+        <div class="pane-header">
+          <h2>Display & Presence Customization</h2>
+          <p>Customize how rich presence details, timestamps, and buttons appear in Discord.</p>
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-item">
+            <div class="setting-text">
+              <label class="setting-label" for="optElapsedTime">Show Elapsed Time</label>
+              <span class="setting-desc">Displays how long you have been on the current tab or playing media.</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="optElapsedTime" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-text">
+              <label class="setting-label" for="optButtons">Show Action Buttons</label>
+              <span class="setting-desc">Attaches clickable buttons (e.g. "Watch Video", "View Repository") to your Discord status.</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="optButtons" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Domains Section -->
+      <section id="tab-domains" class="tab-pane">
+        <div class="pane-header">
+          <h2>Blacklist & Domain Filtering</h2>
+          <p>Prevent specific websites from ever appearing on Discord.</p>
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-item column">
+            <label class="setting-label">Excluded Domains (Blacklist)</label>
+            <span class="setting-desc">Sites matching these keywords/domains will automatically clear presence.</span>
+            
+            <div class="tag-input-box">
+              <input type="text" id="newBlacklistInput" class="text-input" placeholder="Type domain (e.g. bank, internal.corp) and press Enter">
+              <button class="primary-btn" id="addBlacklistBtn">Add</button>
+            </div>
+
+            <div class="tag-container" id="blacklistTags">
+              <!-- Dynamically populated tags -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Connection Section -->
+      <section id="tab-connection" class="tab-pane">
+        <div class="pane-header">
+          <h2>Companion Bridge Connection</h2>
+          <p>Configure how the extension communicates with your local Discord client.</p>
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-item">
+            <div class="setting-text">
+              <label class="setting-label" for="optConnectionMode">Bridge Protocol</label>
+              <span class="setting-desc">Select WebSocket bridge daemon (Recommended) or Native Messaging Host.</span>
+            </div>
+            <select id="optConnectionMode" class="select-input">
+              <option value="websocket">Localhost WebSocket Bridge (ws://127.0.0.1:3020)</option>
+              <option value="native">Native Messaging Host (Auto-launched by browser)</option>
+            </select>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-text">
+              <label class="setting-label" for="optWsPort">WebSocket Port</label>
+              <span class="setting-desc">Default port for local companion daemon (3020).</span>
+            </div>
+            <input type="number" id="optWsPort" class="text-input small" value="3020" min="1024" max="65535">
+          </div>
+        </div>
+      </section>
+
+      <!-- Save Bar -->
+      <div class="save-bar">
+        <button class="secondary-btn" id="resetDefaultsBtn">Reset to Defaults</button>
+        <button class="primary-btn" id="saveSettingsBtn">Save Changes</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="saveToast">Settings saved successfully!</div>
+
+  <script src="../lib/browser-polyfill.js"></script>
+  <script src="../lib/rpc-constants.js"></script>
+  <script src="../lib/storage.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

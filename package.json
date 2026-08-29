@@ -1,0 +1,24 @@
+{
+  "name": "browser-discord-rpc",
+  "version": "1.0.0",
+  "description": "Cross-browser extension for Firefox and Chrome that shows your rich browsing activity on Discord Rich Presence (RPC)",
+  "main": "companion/server.js",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "package": "node scripts/package.js",
+    "start": "node companion/server.js",
+    "companion": "node companion/server.js"
+  },
+  "keywords": [
+    "discord",
+    "rpc",
+    "rich-presence",
+    "firefox",
+    "chrome",
+    "browser-extension",
+    "webextension",
+    "manifest-v3"
+  ],
+  "author": "Antigravity",
+  "license": "MIT"
+}

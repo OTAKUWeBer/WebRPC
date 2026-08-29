@@ -1,0 +1,9 @@
+{
+  "name": "com.antigravity.browser_discord_rpc",
+  "description": "Discord Rich Presence Bridge Host for Firefox",
+  "path": "HOST_PATH_PLACEHOLDER",
+  "type": "stdio",
+  "allowed_extensions": [
+    "discord-rpc-extension@antigravity.dev"
+  ]
+}

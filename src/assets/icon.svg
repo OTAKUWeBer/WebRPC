@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5865F2" />
+      <stop offset="50%" stop-color="#4752C4" />
+      <stop offset="100%" stop-color="#23272A" />
+    </linearGradient>
+    <linearGradient id="orbGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00D2FF" />
+      <stop offset="100%" stop-color="#3A7BD5" />
+    </linearGradient>
+    <linearGradient id="fireGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF9900" />
+      <stop offset="50%" stop-color="#FF5500" />
+      <stop offset="100%" stop-color="#FF0055" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Background Rounded Squircle -->
+  <rect width="512" height="512" rx="115" fill="url(#bgGrad)" />
+
+  <!-- Outer Orbit Ring (Web Browser representation) -->
+  <circle cx="256" cy="256" r="180" fill="none" stroke="url(#orbGrad)" stroke-width="14" stroke-dasharray="25 15" opacity="0.85" filter="url(#glow)"/>
+
+  <!-- Firefox Flame Accent Arc -->
+  <path d="M 120 256 C 120 180, 180 120, 256 120 C 290 120, 320 132, 345 152" fill="none" stroke="url(#fireGrad)" stroke-width="16" stroke-linecap="round" filter="url(#glow)"/>
+
+  <!-- Inner Discord Gaming Mascot Controller/Face -->
+  <g filter="url(#shadow)">
+    <!-- Controller Head Outline -->
+    <path d="M 368 188 C 342 176 313 168 284 164 C 280 171 276 180 273 187 C 242 182 210 182 179 187 C 176 180 172 171 168 164 C 139 168 110 176 84 188 C 50 239 40 289 45 338 C 64 352 90 364 116 372 C 122 364 128 355 133 346 C 122 342 112 337 103 331 C 105 329 108 327 110 325 C 160 348 214 360 268 360 C 322 360 376 348 426 325 C 428 327 431 329 433 331 C 424 337 414 342 403 346 C 408 355 414 364 420 372 C 446 364 472 352 491 338 C 497 280 478 231 368 188 Z" fill="#FFFFFF" transform="translate(-18, -12) scale(1.07)"/>
+
+    <!-- Eyes (Active Browsing Pulse) -->
+    <ellipse cx="215" cy="272" rx="24" ry="28" fill="#5865F2" />
+    <ellipse cx="297" cy="272" rx="24" ry="28" fill="#5865F2" />
+
+    <circle cx="218" cy="268" r="8" fill="#00D2FF" />
+    <circle cx="300" cy="268" r="8" fill="#00D2FF" />
+  </g>
+
+  <!-- Live Pulse Dot (Indicating Active RPC connection) -->
+  <circle cx="380" cy="132" r="22" fill="#57F287" filter="url(#glow)" stroke="#FFFFFF" stroke-width="4"/>
+</svg>

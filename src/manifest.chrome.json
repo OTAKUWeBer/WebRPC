@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "Discord Rich Presence for Browser",
+  "version": "1.0.0",
+  "description": "Show your real-time browsing, YouTube playback, GitHub coding, and Twitch streams on Discord Rich Presence.",
+  "permissions": [
+    "tabs",
+    "storage",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "lib/browser-polyfill.js",
+        "lib/rpc-constants.js",
+        "parsers/youtube.js",
+        "parsers/twitch.js",
+        "parsers/github.js",
+        "parsers/chatgpt.js",
+        "parsers/hianime.js",
+        "parsers/yumezone.js",
+        "parsers/reddit.js",
+        "parsers/spotify.js",
+        "parsers/generic.js",
+        "parsers/parser-manager.js",
+        "content/content-script.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "assets/icon-16.png",
+      "32": "assets/icon-32.png",
+      "48": "assets/icon-48.png",
+      "128": "assets/icon-128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "assets/icon-16.png",
+    "32": "assets/icon-32.png",
+    "48": "assets/icon-48.png",
+    "128": "assets/icon-128.png"
+  }
+}

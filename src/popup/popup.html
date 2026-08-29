@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discord Rich Presence</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <img src="../assets/icon-32.png" alt="Logo" class="brand-icon">
+        <div class="brand-info">
+          <span class="brand-title">Discord RPC</span>
+          <span class="brand-subtitle">Web Activity Bridge</span>
+        </div>
+      </div>
+      <div class="status-badge" id="statusBadge" title="Companion Status">
+        <span class="status-dot"></span>
+        <span class="status-text" id="statusText">Connecting</span>
+      </div>
+    </header>
+
+    <!-- Master Toggle Card -->
+    <div class="card toggle-card">
+      <div class="toggle-info">
+        <span class="toggle-title">Rich Presence</span>
+        <span class="toggle-desc" id="toggleDesc">Broadcasting active tab to Discord</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="masterToggle" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <!-- Live Discord Presence Preview Card -->
+    <div class="section-label">LIVE DISCORD PREVIEW</div>
+    <div class="discord-card" id="discordPreviewCard">
+      <div class="discord-header">
+        <span class="discord-activity-type">PLAYING A GAME</span>
+        <span class="discord-app-name" id="previewAppName">Web Browser</span>
+      </div>
+      <div class="discord-body">
+        <div class="discord-assets">
+          <div class="large-image-wrapper">
+            <img src="../assets/icon-128.png" id="previewLargeImage" class="large-image" alt="App Icon">
+            <div class="small-image-wrapper" id="previewSmallWrapper">
+              <img src="../assets/badge-generic.svg" id="previewSmallImage" class="small-image" alt="Badge">
+            </div>
+          </div>
+        </div>
+        <div class="discord-details">
+          <div class="activity-name font-bold" id="previewDetails">Browsing the Web</div>
+          <div class="activity-state font-muted" id="previewState">Exploring pages</div>
+          <div class="activity-time font-muted" id="previewTime">00:12 elapsed</div>
+        </div>
+      </div>
+      <div class="discord-buttons" id="previewButtons">
+        <button class="discord-btn" id="previewBtn1">Visit Site</button>
+      </div>
+    </div>
+
+    <!-- Current Tab Quick Actions -->
+    <div class="quick-actions">
+      <div class="action-btn" id="togglePrivacyBtn" title="Hide video/page titles">
+        <span class="action-icon">🔒</span>
+        <span class="action-label" id="privacyBtnLabel">Privacy Mode: Off</span>
+      </div>
+      <div class="action-btn" id="blockDomainBtn" title="Prevent this site from showing">
+        <span class="action-icon">🚫</span>
+        <span class="action-label" id="blockBtnLabel">Blacklist Site</span>
+      </div>
+    </div>
+
+    <!-- Reconnect notice when disconnected -->
+    <div class="alert-box hidden" id="disconnectedNotice">
+      <div class="alert-content">
+        <strong>Companion not detected!</strong>
+        <p>Ensure Discord is open and run <code>npm start</code> or <code>start-companion.bat</code></p>
+      </div>
+      <button class="retry-btn" id="retryConnectBtn">Reconnect</button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span class="footer-version">v1.0.0</span>
+      <div class="footer-links">
+        <button class="text-btn" id="openOptionsBtn">⚙️ Settings</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../lib/browser-polyfill.js"></script>
+  <script src="../lib/rpc-constants.js"></script>
+  <script src="../lib/storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
