@@ -61,21 +61,30 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   function renderBlacklistTags() {
-    blacklistTags.innerHTML = '';
+    while (blacklistTags.firstChild) {
+      blacklistTags.removeChild(blacklistTags.firstChild);
+    }
+
     currentBlacklist.forEach((item, index) => {
       const tag = document.createElement('div');
       tag.className = 'tag';
-      tag.innerHTML = `<span>${item}</span><span class="tag-remove" data-index="${index}">&times;</span>`;
-      blacklistTags.appendChild(tag);
-    });
 
-    // Attach remove handlers
-    blacklistTags.querySelectorAll('.tag-remove').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const index = parseInt(btn.getAttribute('data-index'), 10);
+      const label = document.createElement('span');
+      label.textContent = item;
+
+      const removeBtn = document.createElement('span');
+      removeBtn.className = 'tag-remove';
+      removeBtn.textContent = '×';
+      removeBtn.setAttribute('data-index', String(index));
+
+      removeBtn.addEventListener('click', () => {
         currentBlacklist.splice(index, 1);
         renderBlacklistTags();
       });
+
+      tag.appendChild(label);
+      tag.appendChild(removeBtn);
+      blacklistTags.appendChild(tag);
     });
   }
 
